@@ -4,6 +4,8 @@
 #include "utils_logger.h"
 #include "netif_opts.h"
 
+#include "utils_string.h"
+
 #if defined(NETIF_4G_ENABLE) && NETIF_4G_ENABLE == 1
 
 #define NETIF_4G_IMSI_MAX_LENGTH 20
@@ -575,7 +577,7 @@ static netif_status_t netif_4g_idle(){
 
 static netif_status_t netif_4g_parse_on_imsi(uint8_t* imsi, uint32_t *imsiSize){
 	uint8_t* onImsiBufferRef;
-	uint32_t onImsiBufferLength = 0;
+	size_t onImsiBufferLength = 0;
 
 	char* outputBuffer[2];
 
